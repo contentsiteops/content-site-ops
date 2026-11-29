@@ -8,7 +8,7 @@
     {
       "name": "content-site-ops",
       "source": "./",
-      "description": "Fact-check AI-written articles before you publish (free skill: content-fact-auditor)."
+      "description": "Diagnose Search Console traffic drops and fact-check AI-written articles (free skills: search-drop-diagnoser, content-fact-auditor)."
     }
   ],
   "metadata": {
