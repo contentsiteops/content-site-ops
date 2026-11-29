@@ -1,0 +1,858 @@
+{
+  "tool": "search-drop-diagnoser",
+  "version": "0.1.0",
+  "status": "ok",
+  "periods": {
+    "current": {
+      "source": "ui",
+      "files": [
+        "Countries.csv",
+        "Dates.csv",
+        "Devices.csv",
+        "Pages.csv",
+        "Queries.csv"
+      ],
+      "start": "2026-07-18",
+      "end": "2026-07-31",
+      "days": 14,
+      "days_with_data": 14,
+      "daily_totals_complete": true,
+      "dimensions": [
+        "country",
+        "device",
+        "page",
+        "query"
+      ],
+      "table_rows": {
+        "query": 76,
+        "page": 36,
+        "device": 3,
+        "country": 1
+      },
+      "filters": [
+        {
+          "filter": "Search type",
+          "value": "Web"
+        },
+        {
+          "filter": "Date",
+          "value": "Custom"
+        }
+      ],
+      "totals": {
+        "clicks": 3802.0,
+        "impressions": 55238.0,
+        "ctr": 0.06883,
+        "position": 5.58
+      },
+      "notes": []
+    },
+    "baseline": {
+      "source": "ui",
+      "files": [
+        "Countries.csv",
+        "Dates.csv",
+        "Devices.csv",
+        "Pages.csv",
+        "Queries.csv"
+      ],
+      "start": "2026-07-04",
+      "end": "2026-07-17",
+      "days": 14,
+      "days_with_data": 14,
+      "daily_totals_complete": true,
+      "dimensions": [
+        "country",
+        "device",
+        "page",
+        "query"
+      ],
+      "table_rows": {
+        "query": 76,
+        "page": 36,
+        "device": 3,
+        "country": 1
+      },
+      "filters": [
+        {
+          "filter": "Search type",
+          "value": "Web"
+        },
+        {
+          "filter": "Date",
+          "value": "Custom"
+        }
+      ],
+      "totals": {
+        "clicks": 4650.0,
+        "impressions": 91680.0,
+        "ctr": 0.05072,
+        "position": 15.29
+      },
+      "notes": []
+    }
+  },
+  "traps": [
+    {
+      "id": "partial_last_days",
+      "title": "Fresh/partial last days (current)",
+      "applicable": true,
+      "found": true,
+      "effect": {
+        "days": [
+          "2026-07-29",
+          "2026-07-30",
+          "2026-07-31"
+        ],
+        "missing_clicks_est": 829.0,
+        "missing_share_of_period_clicks": 0.218
+      },
+      "detail": "Last 3 day(s) are below 60% of their usual level: 2026-07-29 at 3% of normal, 2026-07-30 at 20% of normal, 2026-07-31 at 38% of normal.",
+      "advice": "GSC data for the newest 2-3 days is usually still filling in (Google: data is usually available in 2-3 days). Drop these days from both periods or wait."
+    },
+    {
+      "id": "partial_last_days",
+      "title": "Fresh/partial last days (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "days": [],
+        "missing_clicks_est": 0,
+        "missing_share_of_period_clicks": 0.0
+      },
+      "detail": "Last 3 days look normal.",
+      "advice": ""
+    },
+    {
+      "id": "row_cap_query",
+      "title": "Rows missing from the query table (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "rows": 76,
+        "capped_at_known_limit": false,
+        "hidden_click_share": 0.0289,
+        "hidden_impression_share": 0.0959
+      },
+      "detail": "76 rows. The query table explains 97% of clicks and 90% of impressions in the period total; the rest is anonymized or truncated.",
+      "advice": ""
+    },
+    {
+      "id": "row_cap_page",
+      "title": "Rows missing from the page table (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "rows": 36,
+        "capped_at_known_limit": false,
+        "hidden_click_share": 0.0,
+        "hidden_impression_share": 0.0
+      },
+      "detail": "36 rows. The page table explains 100% of clicks and 100% of impressions in the period total; the rest is anonymized or truncated.",
+      "advice": ""
+    },
+    {
+      "id": "row_cap_query",
+      "title": "Rows missing from the query table (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "rows": 76,
+        "capped_at_known_limit": false,
+        "hidden_click_share": 0.0292,
+        "hidden_impression_share": 0.07
+      },
+      "detail": "76 rows. The query table explains 97% of clicks and 93% of impressions in the period total; the rest is anonymized or truncated.",
+      "advice": ""
+    },
+    {
+      "id": "row_cap_page",
+      "title": "Rows missing from the page table (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "rows": 36,
+        "capped_at_known_limit": false,
+        "hidden_click_share": 0.0,
+        "hidden_impression_share": 0.0
+      },
+      "detail": "36 rows. The page table explains 100% of clicks and 100% of impressions in the period total; the rest is anonymized or truncated.",
+      "advice": ""
+    },
+    {
+      "id": "hidden_share_shift",
+      "title": "Change in the hidden (anonymized/truncated) share",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "delta_hidden_click_share": -0.0003
+      },
+      "detail": "Hidden share moved by -0.0 points between periods.",
+      "advice": ""
+    },
+    {
+      "id": "anchor_urls",
+      "title": "Jump-link (#) URLs in the page table (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "anchor_urls": 0,
+        "anchor_impression_share": 0.0,
+        "median_inflation_if_merged": null,
+        "max_inflation_if_merged": null
+      },
+      "detail": "No '#' URLs.",
+      "advice": ""
+    },
+    {
+      "id": "anchor_urls",
+      "title": "Jump-link (#) URLs in the page table (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "anchor_urls": 0,
+        "anchor_impression_share": 0.0,
+        "median_inflation_if_merged": null,
+        "max_inflation_if_merged": null
+      },
+      "detail": "No '#' URLs.",
+      "advice": ""
+    },
+    {
+      "id": "impression_spike_days",
+      "title": "Bot-like impression spikes (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "days": [],
+        "excess_impressions": 0,
+        "excess_share_of_period_impressions": 0.0,
+        "method": "daily_totals"
+      },
+      "detail": "No impression-only spike days.",
+      "advice": ""
+    },
+    {
+      "id": "impression_spike_days",
+      "title": "Bot-like impression spikes (baseline)",
+      "applicable": true,
+      "found": true,
+      "effect": {
+        "days": [
+          "2026-07-07",
+          "2026-07-08",
+          "2026-07-09",
+          "2026-07-10"
+        ],
+        "excess_impressions": 27161.0,
+        "excess_share_of_period_impressions": 0.2963,
+        "method": "daily_totals"
+      },
+      "detail": "4 day(s) where total impressions jumped while clicks stayed flat: 2026-07-07, 2026-07-08, 2026-07-09, 2026-07-10.",
+      "advice": "Field observation (2026, several content sites): desktop-only impression jumps with flat clicks and flat mobile were non-human. Read impression trends on mobile only, or exclude these days."
+    },
+    {
+      "id": "desktop_only_shift",
+      "title": "Desktop-only impression change between periods",
+      "applicable": true,
+      "found": true,
+      "effect": {
+        "desktop_impressions_change": -0.6123,
+        "mobile_impressions_change": -0.1387,
+        "desktop_clicks_change": -0.1973,
+        "mobile_clicks_change": -0.1736,
+        "all_devices_impressions_change": -0.3975,
+        "mobile_only_view": -0.1387
+      },
+      "detail": "Desktop impressions -61.2%, mobile impressions -13.9%; desktop clicks -19.7%, mobile clicks -17.4% (baseline scaled to current length).",
+      "advice": "The impression change is a desktop-only effect (desktop clicks moved like mobile clicks); mobile shows -13.9% instead of -39.7%. Use the mobile view for impression trends."
+    },
+    {
+      "id": "concentration",
+      "title": "Impressions concentrated in a few days (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "top6_day_share": 0.5261,
+        "threshold": 0.643
+      },
+      "detail": "Top 6 days hold 53% of impressions (flag above 64%).",
+      "advice": ""
+    },
+    {
+      "id": "concentration",
+      "title": "Impressions concentrated in a few days (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "top6_day_share": 0.6138,
+        "threshold": 0.643
+      },
+      "detail": "Top 6 days hold 61% of impressions (flag above 64%).",
+      "advice": ""
+    },
+    {
+      "id": "window_mismatch",
+      "title": "Windows of different length or weekday mix",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "current_days": 14,
+        "baseline_days": 14,
+        "weekday_share_diff_mon_to_sun": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "overlap": false,
+        "missing_days_current": 0,
+        "missing_days_baseline": 0
+      },
+      "detail": "Current 2026-07-18..2026-07-31 (14 days), baseline 2026-07-04..2026-07-17 (14 days).",
+      "advice": ""
+    },
+    {
+      "id": "season",
+      "title": "Seasonal demand shift (baseline not year over year)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "days_between_midpoints": 14,
+        "is_year_over_year": false,
+        "calendar_months_apart": 0,
+        "stable_rank_impression_loss_share_of_baseline": 0.0449
+      },
+      "detail": "Midpoints are 14 days apart; seasonality cannot be ruled out by this comparison.",
+      "advice": ""
+    },
+    {
+      "id": "export_filters",
+      "title": "Filters applied in the export (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "filters": [
+          {
+            "filter": "Search type",
+            "value": "Web"
+          },
+          {
+            "filter": "Date",
+            "value": "Custom"
+          }
+        ]
+      },
+      "detail": "Search type: Web; Date: Custom",
+      "advice": ""
+    },
+    {
+      "id": "export_filters",
+      "title": "Filters applied in the export (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "filters": [
+          {
+            "filter": "Search type",
+            "value": "Web"
+          },
+          {
+            "filter": "Date",
+            "value": "Custom"
+          }
+        ]
+      },
+      "detail": "Search type: Web; Date: Custom",
+      "advice": ""
+    },
+    {
+      "id": "position_mix",
+      "title": "Average-position change driven by low-ranking impressions or query mix",
+      "applicable": true,
+      "found": true,
+      "effect": {
+        "avg_position_base": 15.54,
+        "avg_position_cur": 4.9,
+        "overall_change": -10.64,
+        "like_for_like_change": -10.7,
+        "mix_effect": 0.06,
+        "found": true,
+        "click_weighted_position_base": 11.98,
+        "click_weighted_position_cur": 3.78,
+        "click_weighted_change": -8.21,
+        "new_queries": 0,
+        "new_queries_avg_position": null,
+        "new_queries_impressions": 0,
+        "lost_queries": 0,
+        "lost_queries_avg_position": null,
+        "site_position_excluding_flagged_days": {
+          "base": 5.59,
+          "cur": 5.57,
+          "change": -0.01
+        },
+        "site_position_change_all_days": -9.71
+      },
+      "detail": "Impression-weighted average position 15.54 -> 4.9 (-10.64); like-for-like on common queries -10.70; click-weighted 11.98 -> 3.78; site position without flagged days 5.59 -> 5.57.",
+      "advice": "The average moved because of impressions that rank deep and get no clicks (new low-ranking queries, lost top queries, or bot impressions), not because the queries that bring clicks ranked differently. Judge rank on click-weighted or like-for-like positions."
+    }
+  ],
+  "data_limits": [
+    "Per-page/query breakdowns still contain the flagged partial/spike days (UI tables have no dates); read them as upper bounds of the real change."
+  ],
+  "summary": {
+    "baseline_scale_factor": 1.0,
+    "clicks_cur": 3802.0,
+    "clicks_base_scaled": 4650.0,
+    "clicks_change": -848.0,
+    "clicks_change_pct": -0.1824,
+    "impressions_cur": 55238.0,
+    "impressions_base_scaled": 91680.0,
+    "impressions_change_pct": -0.3975,
+    "ctr_cur": 0.06883,
+    "ctr_base": 0.05072,
+    "position_cur": 5.58,
+    "position_base": 15.29,
+    "impression_effect": -1848.3,
+    "ctr_effect": 1000.3,
+    "raw_clicks_change_pct_unscaled": -0.1824,
+    "raw_impressions_change_pct_unscaled": -0.3975
+  },
+  "adjusted": {
+    "clicks": {
+      "apparent_total_change": -0.1824,
+      "per_day_change": -0.1824,
+      "cleaned_change": -0.0073,
+      "cleaned_excludes": [
+        "2026-07-29",
+        "2026-07-30",
+        "2026-07-31"
+      ],
+      "artifact_share_of_apparent_change": 0.9599
+    },
+    "impressions": {
+      "apparent_total_change": -0.3975,
+      "per_day_change": -0.3975,
+      "cleaned_change": -0.0088,
+      "cleaned_excludes": [
+        "2026-07-07",
+        "2026-07-08",
+        "2026-07-09",
+        "2026-07-10",
+        "2026-07-29",
+        "2026-07-30",
+        "2026-07-31"
+      ],
+      "artifact_share_of_apparent_change": 0.9778
+    }
+  },
+  "decomposition_basis": {
+    "cleaned_dimensions": [],
+    "excluded_days_current": [
+      "2026-07-29",
+      "2026-07-30",
+      "2026-07-31"
+    ],
+    "excluded_days_baseline": [
+      "2026-07-07",
+      "2026-07-08",
+      "2026-07-09",
+      "2026-07-10"
+    ],
+    "scale_factor": 1.0,
+    "note": "Breakdowns use raw totals (UI tables carry no dates, so flagged days could not be removed)."
+  },
+  "decomposition": {
+    "page": {
+      "rows": 36,
+      "total_loss": -848.0,
+      "total_gain": 0,
+      "top10_loss_share": 0.5083,
+      "top_losers": [
+        {
+          "key": "https://www.mapleleafzoo.example/animals/flamingo/",
+          "clicks_cur": 272.0,
+          "clicks_base": 348.0,
+          "clicks_change": -76.0,
+          "impr_cur": 2376.0,
+          "impr_base": 4940.0,
+          "impression_effect": -180.6,
+          "ctr_effect": 104.6,
+          "pos_cur": 2.8,
+          "pos_base": 18.2
+        },
+        {
+          "key": "https://www.mapleleafzoo.example/",
+          "clicks_cur": 631.0,
+          "clicks_base": 704.0,
+          "clicks_change": -73.0,
+          "impr_cur": 7219.0,
+          "impr_base": 8616.0,
+          "impression_effect": -114.1,
+          "ctr_effect": 41.1,
+          "pos_cur": 9.1,
+          "pos_base": 9.3
+        },
+        {
+          "key": "https://www.mapleleafzoo.example/animals/gorilla/",
+          "clicks_cur": 130.0,
+          "clicks_base": 172.0,
+          "clicks_change": -42.0,
+          "impr_cur": 1720.0,
+          "impr_base": 3077.0,
+          "impression_effect": -75.9,
+          "ctr_effect": 33.9,
+          "pos_cur": 3.7,
+          "pos_base": 16.6
+        },
+        {
+          "key": "https://www.mapleleafzoo.example/animals/koala/",
+          "clicks_cur": 199.0,
+          "clicks_base": 239.0,
+          "clicks_change": -40.0,
+          "impr_cur": 2611.0,
+          "impr_base": 4729.0,
+          "impression_effect": -107.0,
+          "ctr_effect": 67.0,
+          "pos_cur": 3.9,
+          "pos_base": 15.7
+        },
+        {
+          "key": "https://www.mapleleafzoo.example/animals/snow-leopard/",
+          "clicks_cur": 221.0,
+          "clicks_base": 259.0,
+          "clicks_change": -38.0,
+          "impr_cur": 1993.0,
+          "impr_base": 3495.0,
+          "impression_effect": -111.3,
+          "ctr_effect": 73.3,
+          "pos_cur": 2.8,
+          "pos_base": 15.0
+        },
+        {
+          "key": "https://www.mapleleafzoo.example/animals/tiger/",
+          "clicks_cur": 192.0,
+          "clicks_base": 229.0,
+          "clicks_change": -37.0,
+          "impr_cur": 1976.0,
+          "impr_base": 3699.0,
+          "impression_effect": -106.7,
+          "ctr_effect": 69.7,
+          "pos_cur": 4.1,
+          "pos_base": 16.8
+        },
+        {
+          "key": "https://www.mapleleafzoo.example/animals/otter/",
+          "clicks_cur": 149.0,
+          "clicks_base": 184.0,
+          "clicks_change": -35.0,
+          "impr_cur": 1886.0,
+          "impr_base": 4209.0,
+          "impression_effect": -101.6,
+          "ctr_effect": 66.6,
+          "pos_cur": 4.6,
+          "pos_base": 20.7
+        },
+        {
+          "key": "https://www.mapleleafzoo.example/animals/red-panda/",
+          "clicks_cur": 135.0,
+          "clicks_base": 166.0,
+          "clicks_change": -31.0,
+          "impr_cur": 1381.0,
+          "impr_base": 3083.0,
+          "impression_effect": -91.6,
+          "ctr_effect": 60.6,
+          "pos_cur": 3.0,
+          "pos_base": 20.0
+        },
+        {
+          "key": "https://www.mapleleafzoo.example/animals/sea-lion/",
+          "clicks_cur": 138.0,
+          "clicks_base": 168.0,
+          "clicks_change": -30.0,
+          "impr_cur": 2146.0,
+          "impr_base": 4342.0,
+          "impression_effect": -85.0,
+          "ctr_effect": 55.0,
+          "pos_cur": 4.5,
+          "pos_base": 18.7
+        },
+        {
+          "key": "https://www.mapleleafzoo.example/animals/polar-bear/",
+          "clicks_cur": 159.0,
+          "clicks_base": 188.0,
+          "clicks_change": -29.0,
+          "impr_cur": 2084.0,
+          "impr_base": 3922.0,
+          "impression_effect": -88.1,
+          "ctr_effect": 59.1,
+          "pos_cur": 5.4,
+          "pos_base": 17.8
+        }
+      ],
+      "top_gainers": []
+    },
+    "query": {
+      "rows": 76,
+      "total_loss": -822.0,
+      "total_gain": 0,
+      "top10_loss_share": 0.3175,
+      "top_losers": [
+        {
+          "key": "flamingo tickets",
+          "clicks_cur": 171.0,
+          "clicks_base": 222.0,
+          "clicks_change": -51.0,
+          "impr_cur": 1079.0,
+          "impr_base": 2397.0,
+          "impression_effect": -122.1,
+          "ctr_effect": 71.1,
+          "pos_cur": 1.9,
+          "pos_base": 18.4
+        },
+        {
+          "key": "maple leaf zoo",
+          "clicks_cur": 521.0,
+          "clicks_base": 568.0,
+          "clicks_change": -47.0,
+          "impr_cur": 1923.0,
+          "impr_base": 2196.0,
+          "impression_effect": -70.6,
+          "ctr_effect": 23.6,
+          "pos_cur": 1.2,
+          "pos_base": 1.2
+        },
+        {
+          "key": "otter tickets",
+          "clicks_cur": 100.0,
+          "clicks_base": 127.0,
+          "clicks_change": -27.0,
+          "impr_cur": 757.0,
+          "impr_base": 1688.0,
+          "impression_effect": -70.0,
+          "ctr_effect": 43.0,
+          "pos_cur": 2.1,
+          "pos_base": 20.4
+        },
+        {
+          "key": "zoo map",
+          "clicks_cur": 88.0,
+          "clicks_base": 112.0,
+          "clicks_change": -24.0,
+          "impr_cur": 795.0,
+          "impr_base": 931.0,
+          "impression_effect": -16.4,
+          "ctr_effect": -7.6,
+          "pos_cur": 2.7,
+          "pos_base": 2.6
+        },
+        {
+          "key": "snow leopard hours",
+          "clicks_cur": 120.0,
+          "clicks_base": 141.0,
+          "clicks_change": -21.0,
+          "impr_cur": 809.0,
+          "impr_base": 926.0,
+          "impression_effect": -17.8,
+          "ctr_effect": -3.2,
+          "pos_cur": 2.0,
+          "pos_base": 2.0
+        },
+        {
+          "key": "zoo parking",
+          "clicks_cur": 84.0,
+          "clicks_base": 103.0,
+          "clicks_change": -19.0,
+          "impr_cur": 1124.0,
+          "impr_base": 1317.0,
+          "impression_effect": -15.1,
+          "ctr_effect": -3.9,
+          "pos_cur": 3.9,
+          "pos_base": 3.9
+        },
+        {
+          "key": "zoo ticket prices",
+          "clicks_cur": 61.0,
+          "clicks_base": 80.0,
+          "clicks_change": -19.0,
+          "impr_cur": 671.0,
+          "impr_base": 777.0,
+          "impression_effect": -10.9,
+          "ctr_effect": -8.1,
+          "pos_cur": 3.1,
+          "pos_base": 3.1
+        },
+        {
+          "key": "gorilla tickets",
+          "clicks_cur": 56.0,
+          "clicks_base": 74.0,
+          "clicks_change": -18.0,
+          "impr_cur": 698.0,
+          "impr_base": 836.0,
+          "impression_effect": -12.2,
+          "ctr_effect": -5.8,
+          "pos_cur": 3.4,
+          "pos_base": 3.4
+        },
+        {
+          "key": "tiger tickets",
+          "clicks_cur": 135.0,
+          "clicks_base": 153.0,
+          "clicks_change": -18.0,
+          "impr_cur": 1065.0,
+          "impr_base": 2351.0,
+          "impression_effect": -83.7,
+          "ctr_effect": 65.7,
+          "pos_cur": 2.4,
+          "pos_base": 19.6
+        },
+        {
+          "key": "flamingo hours",
+          "clicks_cur": 70.0,
+          "clicks_base": 87.0,
+          "clicks_change": -17.0,
+          "impr_cur": 954.0,
+          "impr_base": 2152.0,
+          "impression_effect": -48.4,
+          "ctr_effect": 31.4,
+          "pos_cur": 3.7,
+          "pos_base": 20.7
+        }
+      ],
+      "top_gainers": []
+    },
+    "device": {
+      "rows": 3,
+      "total_loss": -848.0,
+      "total_gain": 0,
+      "top10_loss_share": 1.0,
+      "top_losers": [
+        {
+          "key": "mobile",
+          "clicks_cur": 2538.0,
+          "clicks_base": 3071.0,
+          "clicks_change": -533.0,
+          "impr_cur": 34466.0,
+          "impr_base": 40016.0,
+          "impression_effect": -425.9,
+          "ctr_effect": -107.1,
+          "pos_cur": 5.5,
+          "pos_base": 5.5
+        },
+        {
+          "key": "desktop",
+          "clicks_cur": 1249.0,
+          "clicks_base": 1556.0,
+          "clicks_change": -307.0,
+          "impr_cur": 19345.0,
+          "impr_base": 49894.0,
+          "impression_effect": -952.7,
+          "ctr_effect": 645.7,
+          "pos_cur": 5.8,
+          "pos_base": 23.5
+        },
+        {
+          "key": "tablet",
+          "clicks_cur": 15.0,
+          "clicks_base": 23.0,
+          "clicks_change": -8.0,
+          "impr_cur": 1427.0,
+          "impr_base": 1770.0,
+          "impression_effect": -4.5,
+          "ctr_effect": -3.5,
+          "pos_cur": 4.7,
+          "pos_base": 4.7
+        }
+      ],
+      "top_gainers": []
+    },
+    "country": {
+      "rows": 1,
+      "total_loss": -848.0,
+      "total_gain": 0,
+      "top10_loss_share": 1.0,
+      "top_losers": [
+        {
+          "key": "United States",
+          "clicks_cur": 3802.0,
+          "clicks_base": 4650.0,
+          "clicks_change": -848.0,
+          "impr_cur": 55238.0,
+          "impr_base": 91680.0,
+          "impression_effect": -1848.3,
+          "ctr_effect": 1000.3,
+          "pos_cur": 5.6,
+          "pos_base": 15.3
+        }
+      ],
+      "top_gainers": []
+    },
+    "page_cluster": {
+      "rows": 3,
+      "total_loss": -848.0,
+      "total_gain": 0,
+      "top8_loss_share": 1.0,
+      "top_losers": [
+        {
+          "key": "/animals/",
+          "clicks_cur": 2448.0,
+          "clicks_base": 3042.0,
+          "clicks_change": -594.0,
+          "impr_cur": 35816.0,
+          "impr_base": 68874.0,
+          "impression_effect": -1460.1,
+          "ctr_effect": 866.1,
+          "pos_cur": 4.87,
+          "pos_base": 18.05
+        },
+        {
+          "key": "/visit/",
+          "clicks_cur": 723.0,
+          "clicks_base": 904.0,
+          "clicks_change": -181.0,
+          "impr_cur": 12203.0,
+          "impr_base": 14190.0,
+          "impression_effect": -126.6,
+          "ctr_effect": -54.4,
+          "pos_cur": 5.57,
+          "pos_base": 5.58
+        },
+        {
+          "key": "/",
+          "clicks_cur": 631.0,
+          "clicks_base": 704.0,
+          "clicks_change": -73.0,
+          "impr_cur": 7219.0,
+          "impr_base": 8616.0,
+          "impression_effect": -114.1,
+          "ctr_effect": 41.1,
+          "pos_cur": 9.1,
+          "pos_base": 9.3
+        }
+      ],
+      "top_gainers": [],
+      "depth": 1
+    }
+  },
+  "queries_new_lost": {
+    "new_count": 0,
+    "new_clicks": 0,
+    "new_impressions": 0,
+    "lost_count": 0,
+    "lost_clicks_in_baseline": 0,
+    "lost_impressions_in_baseline": 0,
+    "top_new": [],
+    "top_lost": []
+  },
+  "demand_vs_rank": {
+    "impression_loss": 35318.0,
+    "loss_at_stable_rank_share": 0.1083,
+    "loss_with_rank_move_share": 0.8917,
+    "loss_query_vanished_share": 0.0,
+    "impressions_from_new_queries": 0.0,
+    "note": "Rank-stable = average position moved by 1.0 or less. Vanished queries may be seasonal, deindexed pages, or rows that fell under the table cap."
+  }
+}
