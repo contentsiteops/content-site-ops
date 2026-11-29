@@ -1,0 +1,1587 @@
+{
+  "tool": "search-drop-diagnoser",
+  "version": "0.1.0",
+  "status": "ok",
+  "periods": {
+    "current": {
+      "source": "api",
+      "files": [
+        "current.csv"
+      ],
+      "start": "2026-03-07",
+      "end": "2026-04-03",
+      "days": 28,
+      "days_with_data": 28,
+      "daily_totals_complete": false,
+      "dimensions": [
+        "country",
+        "device",
+        "page",
+        "query"
+      ],
+      "table_rows": {
+        "query": 9299,
+        "page": 9299,
+        "device": 9299,
+        "country": 9299
+      },
+      "filters": [],
+      "totals": {
+        "clicks": 11769.0,
+        "impressions": 213616.0,
+        "ctr": 0.05509,
+        "position": 6.42
+      },
+      "notes": [
+        "Daily totals were summed from a table with query/page rows; GSC drops anonymized queries from such rows, so totals are lower than the Search Console chart."
+      ]
+    },
+    "baseline": {
+      "source": "api",
+      "files": [
+        "baseline.csv"
+      ],
+      "start": "2026-02-07",
+      "end": "2026-03-06",
+      "days": 28,
+      "days_with_data": 28,
+      "daily_totals_complete": false,
+      "dimensions": [
+        "country",
+        "device",
+        "page",
+        "query"
+      ],
+      "table_rows": {
+        "query": 9304,
+        "page": 9304,
+        "device": 9304,
+        "country": 9304
+      },
+      "filters": [],
+      "totals": {
+        "clicks": 14434.0,
+        "impressions": 213788.0,
+        "ctr": 0.06752,
+        "position": 5.21
+      },
+      "notes": [
+        "Daily totals were summed from a table with query/page rows; GSC drops anonymized queries from such rows, so totals are lower than the Search Console chart."
+      ]
+    }
+  },
+  "traps": [
+    {
+      "id": "partial_last_days",
+      "title": "Fresh/partial last days (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "days": [],
+        "missing_clicks_est": 0,
+        "missing_share_of_period_clicks": 0.0
+      },
+      "detail": "Last 3 days look normal.",
+      "advice": ""
+    },
+    {
+      "id": "partial_last_days",
+      "title": "Fresh/partial last days (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "days": [],
+        "missing_clicks_est": 0,
+        "missing_share_of_period_clicks": 0.0
+      },
+      "detail": "Last 3 days look normal.",
+      "advice": ""
+    },
+    {
+      "id": "row_cap_query",
+      "title": "Rows missing from the query table (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "rows": 9299,
+        "capped_at_known_limit": false
+      },
+      "detail": "9299 rows. Anonymized share not measurable: no date-only totals to compare with.",
+      "advice": ""
+    },
+    {
+      "id": "row_cap_page",
+      "title": "Rows missing from the page table (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "rows": 9299,
+        "capped_at_known_limit": false
+      },
+      "detail": "9299 rows. Anonymized share not measurable: no date-only totals to compare with.",
+      "advice": ""
+    },
+    {
+      "id": "row_cap_query",
+      "title": "Rows missing from the query table (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "rows": 9304,
+        "capped_at_known_limit": false
+      },
+      "detail": "9304 rows. Anonymized share not measurable: no date-only totals to compare with.",
+      "advice": ""
+    },
+    {
+      "id": "row_cap_page",
+      "title": "Rows missing from the page table (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "rows": 9304,
+        "capped_at_known_limit": false
+      },
+      "detail": "9304 rows. Anonymized share not measurable: no date-only totals to compare with.",
+      "advice": ""
+    },
+    {
+      "id": "anchor_urls",
+      "title": "Jump-link (#) URLs in the page table (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "anchor_urls": 0,
+        "anchor_impression_share": 0.0,
+        "median_inflation_if_merged": null,
+        "max_inflation_if_merged": null
+      },
+      "detail": "No '#' URLs.",
+      "advice": ""
+    },
+    {
+      "id": "anchor_urls",
+      "title": "Jump-link (#) URLs in the page table (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "anchor_urls": 0,
+        "anchor_impression_share": 0.0,
+        "median_inflation_if_merged": null,
+        "max_inflation_if_merged": null
+      },
+      "detail": "No '#' URLs.",
+      "advice": ""
+    },
+    {
+      "id": "impression_spike_days",
+      "title": "Bot-like impression spikes (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "days": [],
+        "excess_impressions": 0,
+        "excess_share_of_period_impressions": 0.0,
+        "method": "date_x_device"
+      },
+      "detail": "No impression-only spike days.",
+      "advice": ""
+    },
+    {
+      "id": "impression_spike_days",
+      "title": "Bot-like impression spikes (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "days": [],
+        "excess_impressions": 0,
+        "excess_share_of_period_impressions": 0.0,
+        "method": "date_x_device"
+      },
+      "detail": "No impression-only spike days.",
+      "advice": ""
+    },
+    {
+      "id": "desktop_only_shift",
+      "title": "Desktop-only impression change between periods",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "desktop_impressions_change": -0.0,
+        "mobile_impressions_change": -0.0013,
+        "desktop_clicks_change": -0.1765,
+        "mobile_clicks_change": -0.1887,
+        "all_devices_impressions_change": -0.0008,
+        "mobile_only_view": -0.0013
+      },
+      "detail": "Desktop impressions -0.0%, mobile impressions -0.1%; desktop clicks -17.6%, mobile clicks -18.9% (baseline scaled to current length).",
+      "advice": ""
+    },
+    {
+      "id": "concentration",
+      "title": "Impressions concentrated in a few days (current)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "top6_day_share": 0.2309,
+        "threshold": 0.5
+      },
+      "detail": "Top 6 days hold 23% of impressions (flag above 50%).",
+      "advice": ""
+    },
+    {
+      "id": "concentration",
+      "title": "Impressions concentrated in a few days (baseline)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "top6_day_share": 0.2315,
+        "threshold": 0.5
+      },
+      "detail": "Top 6 days hold 23% of impressions (flag above 50%).",
+      "advice": ""
+    },
+    {
+      "id": "window_mismatch",
+      "title": "Windows of different length or weekday mix",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "current_days": 28,
+        "baseline_days": 28,
+        "weekday_share_diff_mon_to_sun": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "overlap": false,
+        "missing_days_current": 0,
+        "missing_days_baseline": 0
+      },
+      "detail": "Current 2026-03-07..2026-04-03 (28 days), baseline 2026-02-07..2026-03-06 (28 days).",
+      "advice": ""
+    },
+    {
+      "id": "season",
+      "title": "Seasonal demand shift (baseline not year over year)",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "days_between_midpoints": 28,
+        "is_year_over_year": false,
+        "calendar_months_apart": 1,
+        "stable_rank_impression_loss_share_of_baseline": 0.0035
+      },
+      "detail": "Midpoints are 28 days apart; seasonality cannot be ruled out by this comparison.",
+      "advice": ""
+    },
+    {
+      "id": "position_mix",
+      "title": "Average-position change driven by low-ranking impressions or query mix",
+      "applicable": true,
+      "found": false,
+      "effect": {
+        "avg_position_base": 5.21,
+        "avg_position_cur": 6.42,
+        "overall_change": 1.21,
+        "like_for_like_change": 1.2,
+        "mix_effect": 0.0,
+        "found": false,
+        "click_weighted_position_base": 4.39,
+        "click_weighted_position_cur": 5.44,
+        "click_weighted_change": 1.05,
+        "new_queries": 0,
+        "new_queries_avg_position": null,
+        "new_queries_impressions": 0,
+        "lost_queries": 0,
+        "lost_queries_avg_position": null,
+        "site_position_excluding_flagged_days": {
+          "base": 5.21,
+          "cur": 6.42,
+          "change": 1.21
+        }
+      },
+      "detail": "Impression-weighted average position 5.21 -> 6.42 (+1.21); like-for-like on common queries +1.20; click-weighted 4.39 -> 5.44; site position without flagged days 5.21 -> 6.42.",
+      "advice": ""
+    }
+  ],
+  "data_limits": [
+    "current: daily totals exclude anonymized queries (summed from query/page rows).",
+    "baseline: daily totals exclude anonymized queries (summed from query/page rows)."
+  ],
+  "summary": {
+    "baseline_scale_factor": 1.0,
+    "clicks_cur": 11769.0,
+    "clicks_base_scaled": 14434.0,
+    "clicks_change": -2665.0,
+    "clicks_change_pct": -0.1846,
+    "impressions_cur": 213616.0,
+    "impressions_base_scaled": 213788.0,
+    "impressions_change_pct": -0.0008,
+    "ctr_cur": 0.05509,
+    "ctr_base": 0.06752,
+    "position_cur": 6.42,
+    "position_base": 5.21,
+    "impression_effect": -11.6,
+    "ctr_effect": -2653.4,
+    "raw_clicks_change_pct_unscaled": -0.1846,
+    "raw_impressions_change_pct_unscaled": -0.0008
+  },
+  "adjusted": {
+    "clicks": {
+      "apparent_total_change": -0.1846,
+      "per_day_change": -0.1846,
+      "cleaned_change": -0.1846,
+      "cleaned_excludes": [],
+      "artifact_share_of_apparent_change": -0.0
+    },
+    "impressions": {
+      "apparent_total_change": -0.0008,
+      "per_day_change": -0.0008,
+      "cleaned_change": -0.0008,
+      "cleaned_excludes": [],
+      "artifact_share_of_apparent_change": -0.0
+    }
+  },
+  "decomposition_basis": {
+    "cleaned_dimensions": [],
+    "excluded_days_current": [],
+    "excluded_days_baseline": [],
+    "scale_factor": 1.0,
+    "note": "Breakdowns use raw totals (no artifact days flagged)."
+  },
+  "decomposition": {
+    "page": {
+      "rows": 57,
+      "total_loss": -2726.0,
+      "total_gain": 61.0,
+      "top10_loss_share": 0.6372,
+      "top_losers": [
+        {
+          "key": "https://www.sample-kitchen.example/recipes/fish-tacos/",
+          "clicks_cur": 435.0,
+          "clicks_base": 785.0,
+          "clicks_change": -350.0,
+          "impr_cur": 7812.0,
+          "impr_base": 7842.0,
+          "impression_effect": -3.0,
+          "ctr_effect": -347.0,
+          "pos_cur": 5.88,
+          "pos_base": 3.36
+        },
+        {
+          "key": "https://www.sample-kitchen.example/recipes/peanut-noodles/",
+          "clicks_cur": 336.0,
+          "clicks_base": 556.0,
+          "clicks_change": -220.0,
+          "impr_cur": 6960.0,
+          "impr_base": 7167.0,
+          "impression_effect": -16.1,
+          "ctr_effect": -203.9,
+          "pos_cur": 7.06,
+          "pos_base": 4.59
+        },
+        {
+          "key": "https://www.sample-kitchen.example/recipes/veggie-curry/",
+          "clicks_cur": 297.0,
+          "clicks_base": 485.0,
+          "clicks_change": -188.0,
+          "impr_cur": 6015.0,
+          "impr_base": 6004.0,
+          "impression_effect": 0.9,
+          "ctr_effect": -188.9,
+          "pos_cur": 6.35,
+          "pos_base": 3.87
+        },
+        {
+          "key": "https://www.sample-kitchen.example/recipes/turkey-chili/",
+          "clicks_cur": 292.0,
+          "clicks_base": 470.0,
+          "clicks_change": -178.0,
+          "impr_cur": 6211.0,
+          "impr_base": 6137.0,
+          "impression_effect": 5.7,
+          "ctr_effect": -183.7,
+          "pos_cur": 6.89,
+          "pos_base": 4.33
+        },
+        {
+          "key": "https://www.sample-kitchen.example/recipes/beef-stew/",
+          "clicks_cur": 310.0,
+          "clicks_base": 485.0,
+          "clicks_change": -175.0,
+          "impr_cur": 6949.0,
+          "impr_base": 6947.0,
+          "impression_effect": 0.1,
+          "ctr_effect": -175.1,
+          "pos_cur": 6.8,
+          "pos_base": 4.31
+        },
+        {
+          "key": "https://www.sample-kitchen.example/recipes/fluffy-pancakes/",
+          "clicks_cur": 265.0,
+          "clicks_base": 406.0,
+          "clicks_change": -141.0,
+          "impr_cur": 6344.0,
+          "impr_base": 6201.0,
+          "impression_effect": 9.4,
+          "ctr_effect": -150.4,
+          "pos_cur": 7.06,
+          "pos_base": 4.52
+        },
+        {
+          "key": "https://www.sample-kitchen.example/recipes/weeknight-pasta/",
+          "clicks_cur": 200.0,
+          "clicks_base": 332.0,
+          "clicks_change": -132.0,
+          "impr_cur": 4442.0,
+          "impr_base": 4505.0,
+          "impression_effect": -4.6,
+          "ctr_effect": -127.4,
+          "pos_cur": 6.71,
+          "pos_base": 4.24
+        },
+        {
+          "key": "https://www.sample-kitchen.example/recipes/tomato-soup/",
+          "clicks_cur": 246.0,
+          "clicks_base": 366.0,
+          "clicks_change": -120.0,
+          "impr_cur": 5524.0,
+          "impr_base": 5481.0,
+          "impression_effect": 2.9,
+          "ctr_effect": -122.9,
+          "pos_cur": 6.74,
+          "pos_base": 4.27
+        },
+        {
+          "key": "https://www.sample-kitchen.example/recipes/blueberry-muffins/",
+          "clicks_cur": 221.0,
+          "clicks_base": 338.0,
+          "clicks_change": -117.0,
+          "impr_cur": 5590.0,
+          "impr_base": 5644.0,
+          "impression_effect": -3.2,
+          "ctr_effect": -113.8,
+          "pos_cur": 7.34,
+          "pos_base": 4.87
+        },
+        {
+          "key": "https://www.sample-kitchen.example/recipes/spinach-frittata/",
+          "clicks_cur": 224.0,
+          "clicks_base": 340.0,
+          "clicks_change": -116.0,
+          "impr_cur": 5550.0,
+          "impr_base": 5521.0,
+          "impression_effect": 1.8,
+          "ctr_effect": -117.8,
+          "pos_cur": 7.57,
+          "pos_base": 5.02
+        }
+      ],
+      "top_gainers": [
+        {
+          "key": "https://www.sample-kitchen.example/guides/stock/",
+          "clicks_cur": 111.0,
+          "clicks_base": 97.0,
+          "clicks_change": 14.0,
+          "impr_cur": 1688.0,
+          "impr_base": 1683.0,
+          "impression_effect": 0.3,
+          "ctr_effect": 13.7,
+          "pos_cur": 4.88,
+          "pos_base": 4.96
+        },
+        {
+          "key": "https://www.sample-kitchen.example/recipes/",
+          "clicks_cur": 253.0,
+          "clicks_base": 239.0,
+          "clicks_change": 14.0,
+          "impr_cur": 1123.0,
+          "impr_base": 1099.0,
+          "impression_effect": 5.2,
+          "ctr_effect": 8.8,
+          "pos_cur": 1.43,
+          "pos_base": 1.43
+        },
+        {
+          "key": "https://www.sample-kitchen.example/guides/blanching/",
+          "clicks_cur": 205.0,
+          "clicks_base": 199.0,
+          "clicks_change": 6.0,
+          "impr_cur": 4141.0,
+          "impr_base": 4086.0,
+          "impression_effect": 2.7,
+          "ctr_effect": 3.3,
+          "pos_cur": 6.02,
+          "pos_base": 6.02
+        },
+        {
+          "key": "https://www.sample-kitchen.example/guides/nuts/",
+          "clicks_cur": 209.0,
+          "clicks_base": 203.0,
+          "clicks_change": 6.0,
+          "impr_cur": 3232.0,
+          "impr_base": 3227.0,
+          "impression_effect": 0.3,
+          "ctr_effect": 5.7,
+          "pos_cur": 4.57,
+          "pos_base": 4.6
+        },
+        {
+          "key": "https://www.sample-kitchen.example/guides/brining/",
+          "clicks_cur": 214.0,
+          "clicks_base": 209.0,
+          "clicks_change": 5.0,
+          "impr_cur": 4064.0,
+          "impr_base": 4009.0,
+          "impression_effect": 2.9,
+          "ctr_effect": 2.1,
+          "pos_cur": 6.1,
+          "pos_base": 6.11
+        },
+        {
+          "key": "https://www.sample-kitchen.example/blog/post-12/",
+          "clicks_cur": 111.0,
+          "clicks_base": 107.0,
+          "clicks_change": 4.0,
+          "impr_cur": 2518.0,
+          "impr_base": 2438.0,
+          "impression_effect": 3.5,
+          "ctr_effect": 0.5,
+          "pos_cur": 7.12,
+          "pos_base": 7.1
+        },
+        {
+          "key": "https://www.sample-kitchen.example/blog/post-1/",
+          "clicks_cur": 142.0,
+          "clicks_base": 139.0,
+          "clicks_change": 3.0,
+          "impr_cur": 2304.0,
+          "impr_base": 2225.0,
+          "impression_effect": 4.9,
+          "ctr_effect": -1.9,
+          "pos_cur": 4.56,
+          "pos_base": 4.55
+        },
+        {
+          "key": "https://www.sample-kitchen.example/guides/cast-iron/",
+          "clicks_cur": 214.0,
+          "clicks_base": 211.0,
+          "clicks_change": 3.0,
+          "impr_cur": 4629.0,
+          "impr_base": 4597.0,
+          "impression_effect": 1.5,
+          "ctr_effect": 1.5,
+          "pos_cur": 6.33,
+          "pos_base": 6.26
+        },
+        {
+          "key": "https://www.sample-kitchen.example/guides/steaming/",
+          "clicks_cur": 131.0,
+          "clicks_base": 128.0,
+          "clicks_change": 3.0,
+          "impr_cur": 3112.0,
+          "impr_base": 3141.0,
+          "impression_effect": -1.2,
+          "ctr_effect": 4.2,
+          "pos_cur": 7.36,
+          "pos_base": 7.39
+        },
+        {
+          "key": "https://www.sample-kitchen.example/blog/post-3/",
+          "clicks_cur": 84.0,
+          "clicks_base": 82.0,
+          "clicks_change": 2.0,
+          "impr_cur": 1868.0,
+          "impr_base": 1877.0,
+          "impression_effect": -0.4,
+          "ctr_effect": 2.4,
+          "pos_cur": 6.29,
+          "pos_base": 6.28
+        }
+      ]
+    },
+    "query": {
+      "rows": 92,
+      "total_loss": -2735.0,
+      "total_gain": 70.0,
+      "top10_loss_share": 0.46,
+      "top_losers": [
+        {
+          "key": "easy taco recipe",
+          "clicks_cur": 234.0,
+          "clicks_base": 459.0,
+          "clicks_change": -225.0,
+          "impr_cur": 3394.0,
+          "impr_base": 3355.0,
+          "impression_effect": 5.3,
+          "ctr_effect": -230.3,
+          "pos_cur": 4.85,
+          "pos_base": 2.31
+        },
+        {
+          "key": "easy crepe recipe",
+          "clicks_cur": 210.0,
+          "clicks_base": 370.0,
+          "clicks_change": -160.0,
+          "impr_cur": 3717.0,
+          "impr_base": 3757.0,
+          "impression_effect": -3.9,
+          "ctr_effect": -156.1,
+          "pos_cur": 5.55,
+          "pos_base": 3.05
+        },
+        {
+          "key": "easy noodle recipe",
+          "clicks_cur": 186.0,
+          "clicks_base": 345.0,
+          "clicks_change": -159.0,
+          "impr_cur": 2737.0,
+          "impr_base": 2798.0,
+          "impression_effect": -7.5,
+          "ctr_effect": -151.5,
+          "pos_cur": 4.92,
+          "pos_base": 2.44
+        },
+        {
+          "key": "easy smoothie recipe",
+          "clicks_cur": 201.0,
+          "clicks_base": 326.0,
+          "clicks_change": -125.0,
+          "impr_cur": 4418.0,
+          "impr_base": 4487.0,
+          "impression_effect": -5.0,
+          "ctr_effect": -120.0,
+          "pos_cur": 6.67,
+          "pos_base": 4.15
+        },
+        {
+          "key": "easy couscous recipe",
+          "clicks_cur": 188.0,
+          "clicks_base": 308.0,
+          "clicks_change": -120.0,
+          "impr_cur": 3683.0,
+          "impr_base": 3714.0,
+          "impression_effect": -2.6,
+          "ctr_effect": -117.4,
+          "pos_cur": 6.01,
+          "pos_base": 3.5
+        },
+        {
+          "key": "easy gnocchi recipe",
+          "clicks_cur": 119.0,
+          "clicks_base": 219.0,
+          "clicks_change": -100.0,
+          "impr_cur": 1860.0,
+          "impr_base": 1838.0,
+          "impression_effect": 2.6,
+          "ctr_effect": -102.6,
+          "pos_cur": 5.03,
+          "pos_base": 2.46
+        },
+        {
+          "key": "easy hummus recipe",
+          "clicks_cur": 183.0,
+          "clicks_base": 277.0,
+          "clicks_change": -94.0,
+          "impr_cur": 4009.0,
+          "impr_base": 3934.0,
+          "impression_effect": 5.3,
+          "ctr_effect": -99.3,
+          "pos_cur": 6.56,
+          "pos_base": 4.09
+        },
+        {
+          "key": "easy granola recipe",
+          "clicks_cur": 178.0,
+          "clicks_base": 271.0,
+          "clicks_change": -93.0,
+          "impr_cur": 4147.0,
+          "impr_base": 4157.0,
+          "impression_effect": -0.7,
+          "ctr_effect": -92.3,
+          "pos_cur": 6.99,
+          "pos_base": 4.47
+        },
+        {
+          "key": "easy falafel recipe",
+          "clicks_cur": 164.0,
+          "clicks_base": 255.0,
+          "clicks_change": -91.0,
+          "impr_cur": 3632.0,
+          "impr_base": 3542.0,
+          "impression_effect": 6.5,
+          "ctr_effect": -97.5,
+          "pos_cur": 6.65,
+          "pos_base": 4.09
+        },
+        {
+          "key": "easy waffle recipe",
+          "clicks_cur": 119.0,
+          "clicks_base": 210.0,
+          "clicks_change": -91.0,
+          "impr_cur": 2478.0,
+          "impr_base": 2515.0,
+          "impression_effect": -3.1,
+          "ctr_effect": -87.9,
+          "pos_cur": 6.06,
+          "pos_base": 3.54
+        }
+      ],
+      "top_gainers": [
+        {
+          "key": "how to make stock",
+          "clicks_cur": 111.0,
+          "clicks_base": 97.0,
+          "clicks_change": 14.0,
+          "impr_cur": 1688.0,
+          "impr_base": 1683.0,
+          "impression_effect": 0.3,
+          "ctr_effect": 13.7,
+          "pos_cur": 4.88,
+          "pos_base": 4.96
+        },
+        {
+          "key": "sample kitchen recipes",
+          "clicks_cur": 253.0,
+          "clicks_base": 239.0,
+          "clicks_change": 14.0,
+          "impr_cur": 1123.0,
+          "impr_base": 1099.0,
+          "impression_effect": 5.2,
+          "ctr_effect": 8.8,
+          "pos_cur": 1.43,
+          "pos_base": 1.43
+        },
+        {
+          "key": "crepe kitchen ideas",
+          "clicks_cur": 42.0,
+          "clicks_base": 34.0,
+          "clicks_change": 8.0,
+          "impr_cur": 1198.0,
+          "impr_base": 1144.0,
+          "impression_effect": 1.6,
+          "ctr_effect": 6.4,
+          "pos_cur": 8.63,
+          "pos_base": 8.63
+        },
+        {
+          "key": "how to blanch beans",
+          "clicks_cur": 205.0,
+          "clicks_base": 199.0,
+          "clicks_change": 6.0,
+          "impr_cur": 4141.0,
+          "impr_base": 4086.0,
+          "impression_effect": 2.7,
+          "ctr_effect": 3.3,
+          "pos_cur": 6.02,
+          "pos_base": 6.02
+        },
+        {
+          "key": "how to toast nuts",
+          "clicks_cur": 209.0,
+          "clicks_base": 203.0,
+          "clicks_change": 6.0,
+          "impr_cur": 3232.0,
+          "impr_base": 3227.0,
+          "impression_effect": 0.3,
+          "ctr_effect": 5.7,
+          "pos_cur": 4.57,
+          "pos_base": 4.6
+        },
+        {
+          "key": "how to brine chicken",
+          "clicks_cur": 214.0,
+          "clicks_base": 209.0,
+          "clicks_change": 5.0,
+          "impr_cur": 4064.0,
+          "impr_base": 4009.0,
+          "impression_effect": 2.9,
+          "ctr_effect": 2.1,
+          "pos_cur": 6.1,
+          "pos_base": 6.11
+        },
+        {
+          "key": "how to season cast iron",
+          "clicks_cur": 214.0,
+          "clicks_base": 211.0,
+          "clicks_change": 3.0,
+          "impr_cur": 4629.0,
+          "impr_base": 4597.0,
+          "impression_effect": 1.5,
+          "ctr_effect": 1.5,
+          "pos_cur": 6.33,
+          "pos_base": 6.26
+        },
+        {
+          "key": "how to steam fish",
+          "clicks_cur": 131.0,
+          "clicks_base": 128.0,
+          "clicks_change": 3.0,
+          "impr_cur": 3112.0,
+          "impr_base": 3141.0,
+          "impression_effect": -1.2,
+          "ctr_effect": 4.2,
+          "pos_cur": 7.36,
+          "pos_base": 7.39
+        },
+        {
+          "key": "brownie kitchen ideas",
+          "clicks_cur": 84.0,
+          "clicks_base": 82.0,
+          "clicks_change": 2.0,
+          "impr_cur": 1435.0,
+          "impr_base": 1439.0,
+          "impression_effect": -0.2,
+          "ctr_effect": 2.2,
+          "pos_cur": 5.06,
+          "pos_base": 5.04
+        },
+        {
+          "key": "risotto kitchen ideas",
+          "clicks_cur": 44.0,
+          "clicks_base": 42.0,
+          "clicks_change": 2.0,
+          "impr_cur": 718.0,
+          "impr_base": 710.0,
+          "impression_effect": 0.5,
+          "ctr_effect": 1.5,
+          "pos_cur": 4.86,
+          "pos_base": 4.84
+        }
+      ]
+    },
+    "device": {
+      "rows": 3,
+      "total_loss": -2665.0,
+      "total_gain": 0,
+      "top10_loss_share": 1.0,
+      "top_losers": [
+        {
+          "key": "mobile",
+          "clicks_cur": 7752.0,
+          "clicks_base": 9555.0,
+          "clicks_change": -1803.0,
+          "impr_cur": 132558.0,
+          "impr_base": 132726.0,
+          "impression_effect": -12.1,
+          "ctr_effect": -1790.9,
+          "pos_cur": 6.28,
+          "pos_base": 5.07
+        },
+        {
+          "key": "desktop",
+          "clicks_cur": 3952.0,
+          "clicks_base": 4799.0,
+          "clicks_change": -847.0,
+          "impr_cur": 74642.0,
+          "impr_base": 74643.0,
+          "impression_effect": -0.1,
+          "ctr_effect": -846.9,
+          "pos_cur": 6.68,
+          "pos_base": 5.48
+        },
+        {
+          "key": "tablet",
+          "clicks_cur": 65.0,
+          "clicks_base": 80.0,
+          "clicks_change": -15.0,
+          "impr_cur": 6416.0,
+          "impr_base": 6419.0,
+          "impression_effect": -0.0,
+          "ctr_effect": -15.0,
+          "pos_cur": 6.24,
+          "pos_base": 5.04
+        }
+      ],
+      "top_gainers": []
+    },
+    "country": {
+      "rows": 3,
+      "total_loss": -2670.0,
+      "total_gain": 5.0,
+      "top10_loss_share": 1.0,
+      "top_losers": [
+        {
+          "key": "usa",
+          "clicks_cur": 9655.0,
+          "clicks_base": 12300.0,
+          "clicks_change": -2645.0,
+          "impr_cur": 179183.0,
+          "impr_base": 179029.0,
+          "impression_effect": 10.6,
+          "ctr_effect": -2655.6,
+          "pos_cur": 6.58,
+          "pos_base": 5.14
+        },
+        {
+          "key": "can",
+          "clicks_cur": 1261.0,
+          "clicks_base": 1286.0,
+          "clicks_change": -25.0,
+          "impr_cur": 20896.0,
+          "impr_base": 21039.0,
+          "impression_effect": -8.7,
+          "ctr_effect": -16.3,
+          "pos_cur": 5.47,
+          "pos_base": 5.48
+        }
+      ],
+      "top_gainers": [
+        {
+          "key": "gbr",
+          "clicks_cur": 853.0,
+          "clicks_base": 848.0,
+          "clicks_change": 5.0,
+          "impr_cur": 13537.0,
+          "impr_base": 13720.0,
+          "impression_effect": -11.3,
+          "ctr_effect": 16.3,
+          "pos_cur": 5.76,
+          "pos_base": 5.75
+        }
+      ]
+    },
+    "page_cluster": {
+      "rows": 4,
+      "total_loss": -2666.0,
+      "total_gain": 1.0,
+      "top8_loss_share": 1.0,
+      "top_losers": [
+        {
+          "key": "/recipes/",
+          "clicks_cur": 4780.0,
+          "clicks_base": 7393.0,
+          "clicks_change": -2613.0,
+          "impr_cur": 104156.0,
+          "impr_base": 104160.0,
+          "impression_effect": -0.3,
+          "ctr_effect": -2612.7,
+          "pos_cur": 7.12,
+          "pos_base": 4.64
+        },
+        {
+          "key": "/guides/",
+          "clicks_cur": 5234.0,
+          "clicks_base": 5274.0,
+          "clicks_change": -40.0,
+          "impr_cur": 77232.0,
+          "impr_base": 77400.0,
+          "impression_effect": -11.4,
+          "ctr_effect": -28.6,
+          "pos_cur": 5.13,
+          "pos_base": 5.13
+        },
+        {
+          "key": "/blog/",
+          "clicks_cur": 1087.0,
+          "clicks_base": 1100.0,
+          "clicks_change": -13.0,
+          "impr_cur": 29683.0,
+          "impr_base": 29703.0,
+          "impression_effect": -0.7,
+          "ctr_effect": -12.3,
+          "pos_cur": 7.77,
+          "pos_base": 7.78
+        }
+      ],
+      "top_gainers": [
+        {
+          "key": "/",
+          "clicks_cur": 668.0,
+          "clicks_base": 667.0,
+          "clicks_change": 1.0,
+          "impr_cur": 2545.0,
+          "impr_base": 2525.0,
+          "impression_effect": 5.3,
+          "ctr_effect": -4.3,
+          "pos_cur": 1.25,
+          "pos_base": 1.28
+        }
+      ],
+      "depth": 1
+    }
+  },
+  "queries_new_lost": {
+    "new_count": 0,
+    "new_clicks": 0,
+    "new_impressions": 0,
+    "lost_count": 0,
+    "lost_clicks_in_baseline": 0,
+    "lost_impressions_in_baseline": 0,
+    "top_new": [],
+    "top_lost": []
+  },
+  "demand_vs_rank": {
+    "impression_loss": 1487.0,
+    "loss_at_stable_rank_share": 0.497,
+    "loss_with_rank_move_share": 0.503,
+    "loss_query_vanished_share": 0.0,
+    "impressions_from_new_queries": 0.0,
+    "note": "Rank-stable = average position moved by 1.0 or less. Vanished queries may be seasonal, deindexed pages, or rows that fell under the table cap."
+  },
+  "brand": {
+    "terms": [
+      "sample kitchen"
+    ],
+    "brand": {
+      "clicks_cur": 921.0,
+      "clicks_base": 906.0,
+      "clicks_change": 0.0166,
+      "impressions_change": 0.0121
+    },
+    "non_brand": {
+      "clicks_cur": 10848.0,
+      "clicks_base": 13528.0,
+      "clicks_change": -0.1981,
+      "impressions_change": -0.001
+    },
+    "note": "Only queries visible in the query table; anonymized queries are in neither group."
+  },
+  "events": {
+    "change_points": [
+      {
+        "series": "site (all pages)",
+        "change_starts": "2026-03-13",
+        "change": -0.2356,
+        "clear_shift": true,
+        "before_daily_mean": 515.6,
+        "after_daily_mean": 394.1,
+        "fit_gain": 0.733,
+        "events_near_start": [
+          {
+            "event": "New recipe page template deployed",
+            "event_date": "2026-03-12",
+            "days_after_event": 1
+          }
+        ]
+      },
+      {
+        "series": "cluster /recipes/",
+        "change_starts": "2026-03-13",
+        "change": -0.4512,
+        "clear_shift": true,
+        "before_daily_mean": 264.2,
+        "after_daily_mean": 145.0,
+        "fit_gain": 0.918,
+        "events_near_start": [
+          {
+            "event": "New recipe page template deployed",
+            "event_date": "2026-03-12",
+            "days_after_event": 1
+          }
+        ]
+      },
+      {
+        "series": "cluster /guides/",
+        "change_starts": "2026-03-30",
+        "change": 0.0527,
+        "clear_shift": false,
+        "before_daily_mean": 186.8,
+        "after_daily_mean": 196.6,
+        "fit_gain": 0.035,
+        "events_near_start": [
+          {
+            "event": "March 2026 spam update (Google)",
+            "event_date": "2026-03-24",
+            "days_after_event": 6
+          },
+          {
+            "event": "March 2026 core update (Google)",
+            "event_date": "2026-03-27",
+            "days_after_event": 3
+          }
+        ]
+      },
+      {
+        "series": "cluster /blog/",
+        "change_starts": "2026-03-30",
+        "change": 0.0892,
+        "clear_shift": false,
+        "before_daily_mean": 38.7,
+        "after_daily_mean": 42.2,
+        "fit_gain": 0.081,
+        "events_near_start": [
+          {
+            "event": "March 2026 spam update (Google)",
+            "event_date": "2026-03-24",
+            "days_after_event": 6
+          },
+          {
+            "event": "March 2026 core update (Google)",
+            "event_date": "2026-03-27",
+            "days_after_event": 3
+          }
+        ]
+      },
+      {
+        "series": "cluster /",
+        "change_starts": "2026-02-23",
+        "change": 0.0916,
+        "clear_shift": false,
+        "before_daily_mean": 22.4,
+        "after_daily_mean": 24.4,
+        "fit_gain": 0.065,
+        "events_near_start": [
+          {
+            "event": "Added internal links to guides",
+            "event_date": "2026-02-20",
+            "days_after_event": 3
+          }
+        ]
+      },
+      {
+        "series": "page https://www.sample-kitchen.example/recipes/fish-tacos/",
+        "change_starts": "2026-03-13",
+        "change": -0.567,
+        "clear_shift": true,
+        "before_daily_mean": 28.0,
+        "after_daily_mean": 12.1,
+        "fit_gain": 0.899,
+        "events_near_start": [
+          {
+            "event": "New recipe page template deployed",
+            "event_date": "2026-03-12",
+            "days_after_event": 1
+          }
+        ]
+      },
+      {
+        "series": "page https://www.sample-kitchen.example/recipes/peanut-noodles/",
+        "change_starts": "2026-03-13",
+        "change": -0.4971,
+        "clear_shift": true,
+        "before_daily_mean": 19.8,
+        "after_daily_mean": 10.0,
+        "fit_gain": 0.884,
+        "events_near_start": [
+          {
+            "event": "New recipe page template deployed",
+            "event_date": "2026-03-12",
+            "days_after_event": 1
+          }
+        ]
+      },
+      {
+        "series": "page https://www.sample-kitchen.example/recipes/veggie-curry/",
+        "change_starts": "2026-03-13",
+        "change": -0.4936,
+        "clear_shift": true,
+        "before_daily_mean": 17.3,
+        "after_daily_mean": 8.8,
+        "fit_gain": 0.855,
+        "events_near_start": [
+          {
+            "event": "New recipe page template deployed",
+            "event_date": "2026-03-12",
+            "days_after_event": 1
+          }
+        ]
+      },
+      {
+        "series": "page https://www.sample-kitchen.example/recipes/turkey-chili/",
+        "change_starts": "2026-03-13",
+        "change": -0.4722,
+        "clear_shift": true,
+        "before_daily_mean": 16.7,
+        "after_daily_mean": 8.8,
+        "fit_gain": 0.809,
+        "events_near_start": [
+          {
+            "event": "New recipe page template deployed",
+            "event_date": "2026-03-12",
+            "days_after_event": 1
+          }
+        ]
+      },
+      {
+        "series": "page https://www.sample-kitchen.example/recipes/beef-stew/",
+        "change_starts": "2026-03-13",
+        "change": -0.463,
+        "clear_shift": true,
+        "before_daily_mean": 17.4,
+        "after_daily_mean": 9.3,
+        "fit_gain": 0.841,
+        "events_near_start": [
+          {
+            "event": "New recipe page template deployed",
+            "event_date": "2026-03-12",
+            "days_after_event": 1
+          }
+        ]
+      }
+    ],
+    "event_steps": [
+      {
+        "event": "March 2025 core update (Google)",
+        "date": "2025-03-13",
+        "in_data_range": false,
+        "series": [],
+        "end": "2025-03-27",
+        "rollout_overlaps_current": false,
+        "too_early_to_judge": false
+      },
+      {
+        "event": "June 2025 core update (Google)",
+        "date": "2025-06-30",
+        "in_data_range": false,
+        "series": [],
+        "end": "2025-07-17",
+        "rollout_overlaps_current": false,
+        "too_early_to_judge": false
+      },
+      {
+        "event": "August 2025 spam update (Google)",
+        "date": "2025-08-26",
+        "in_data_range": false,
+        "series": [],
+        "end": "2025-09-22",
+        "rollout_overlaps_current": false,
+        "too_early_to_judge": false
+      },
+      {
+        "event": "December 2025 core update (Google)",
+        "date": "2025-12-11",
+        "in_data_range": false,
+        "series": [],
+        "end": "2025-12-29",
+        "rollout_overlaps_current": false,
+        "too_early_to_judge": false
+      },
+      {
+        "event": "February 2026 Discover update (Google; Discover only)",
+        "date": "2026-02-05",
+        "in_data_range": false,
+        "series": [],
+        "end": "2026-02-27",
+        "rollout_overlaps_current": false,
+        "too_early_to_judge": false
+      },
+      {
+        "event": "Added internal links to guides",
+        "date": "2026-02-20",
+        "in_data_range": true,
+        "series": [
+          {
+            "series": "site (all pages)",
+            "before_7d_mean": 512.3,
+            "after_7d_mean": 515.9,
+            "change": 0.007
+          },
+          {
+            "series": "cluster /recipes/",
+            "before_7d_mean": 260.1,
+            "after_7d_mean": 265.3,
+            "change": 0.0198
+          },
+          {
+            "series": "cluster /guides/",
+            "before_7d_mean": 190.1,
+            "after_7d_mean": 185.6,
+            "change": -0.024
+          },
+          {
+            "series": "cluster /blog/",
+            "before_7d_mean": 39.3,
+            "after_7d_mean": 39.7,
+            "change": 0.0109
+          },
+          {
+            "series": "cluster /",
+            "before_7d_mean": 22.7,
+            "after_7d_mean": 25.3,
+            "change": 0.1132
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/fish-tacos/",
+            "before_7d_mean": 27.7,
+            "after_7d_mean": 28.1,
+            "change": 0.0155
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/peanut-noodles/",
+            "before_7d_mean": 20.1,
+            "after_7d_mean": 20.3,
+            "change": 0.0071
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/veggie-curry/",
+            "before_7d_mean": 18.4,
+            "after_7d_mean": 17.3,
+            "change": -0.062
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/turkey-chili/",
+            "before_7d_mean": 16.7,
+            "after_7d_mean": 16.4,
+            "change": -0.0171
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/beef-stew/",
+            "before_7d_mean": 17.0,
+            "after_7d_mean": 16.9,
+            "change": -0.0084
+          }
+        ]
+      },
+      {
+        "event": "New recipe page template deployed",
+        "date": "2026-03-12",
+        "in_data_range": true,
+        "series": [
+          {
+            "series": "site (all pages)",
+            "before_7d_mean": 514.7,
+            "after_7d_mean": 412.0,
+            "change": -0.1996
+          },
+          {
+            "series": "cluster /recipes/",
+            "before_7d_mean": 263.4,
+            "after_7d_mean": 164.1,
+            "change": -0.3769
+          },
+          {
+            "series": "cluster /guides/",
+            "before_7d_mean": 188.6,
+            "after_7d_mean": 185.0,
+            "change": -0.0189
+          },
+          {
+            "series": "cluster /blog/",
+            "before_7d_mean": 38.3,
+            "after_7d_mean": 38.6,
+            "change": 0.0075
+          },
+          {
+            "series": "cluster /",
+            "before_7d_mean": 24.4,
+            "after_7d_mean": 24.3,
+            "change": -0.0058
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/fish-tacos/",
+            "before_7d_mean": 28.1,
+            "after_7d_mean": 14.0,
+            "change": -0.5025
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/peanut-noodles/",
+            "before_7d_mean": 19.4,
+            "after_7d_mean": 11.6,
+            "change": -0.4044
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/veggie-curry/",
+            "before_7d_mean": 17.0,
+            "after_7d_mean": 9.9,
+            "change": -0.4202
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/turkey-chili/",
+            "before_7d_mean": 16.9,
+            "after_7d_mean": 10.4,
+            "change": -0.3814
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/beef-stew/",
+            "before_7d_mean": 17.4,
+            "after_7d_mean": 10.0,
+            "change": -0.4262
+          }
+        ]
+      },
+      {
+        "event": "March 2026 spam update (Google)",
+        "date": "2026-03-24",
+        "in_data_range": true,
+        "series": [
+          {
+            "series": "site (all pages)",
+            "before_7d_mean": 394.0,
+            "after_7d_mean": 392.3,
+            "change": -0.0044
+          },
+          {
+            "series": "cluster /recipes/",
+            "before_7d_mean": 145.7,
+            "after_7d_mean": 143.3,
+            "change": -0.0167
+          },
+          {
+            "series": "cluster /guides/",
+            "before_7d_mean": 184.0,
+            "after_7d_mean": 187.9,
+            "change": 0.021
+          },
+          {
+            "series": "cluster /blog/",
+            "before_7d_mean": 39.3,
+            "after_7d_mean": 38.7,
+            "change": -0.0145
+          },
+          {
+            "series": "cluster /",
+            "before_7d_mean": 25.0,
+            "after_7d_mean": 22.4,
+            "change": -0.1029
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/fish-tacos/",
+            "before_7d_mean": 12.3,
+            "after_7d_mean": 12.1,
+            "change": -0.0116
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/peanut-noodles/",
+            "before_7d_mean": 10.1,
+            "after_7d_mean": 9.3,
+            "change": -0.0845
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/veggie-curry/",
+            "before_7d_mean": 9.3,
+            "after_7d_mean": 8.6,
+            "change": -0.0769
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/turkey-chili/",
+            "before_7d_mean": 8.7,
+            "after_7d_mean": 8.7,
+            "change": 0.0
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/beef-stew/",
+            "before_7d_mean": 9.4,
+            "after_7d_mean": 9.6,
+            "change": 0.0152
+          }
+        ],
+        "end": "2026-03-25",
+        "rollout_overlaps_current": true,
+        "too_early_to_judge": false
+      },
+      {
+        "event": "March 2026 core update (Google)",
+        "date": "2026-03-27",
+        "in_data_range": true,
+        "series": [
+          {
+            "series": "site (all pages)",
+            "before_7d_mean": 394.1,
+            "after_7d_mean": 394.6,
+            "change": 0.0011
+          },
+          {
+            "series": "cluster /recipes/",
+            "before_7d_mean": 145.6,
+            "after_7d_mean": 143.6,
+            "change": -0.0137
+          },
+          {
+            "series": "cluster /guides/",
+            "before_7d_mean": 186.9,
+            "after_7d_mean": 187.6,
+            "change": 0.0038
+          },
+          {
+            "series": "cluster /blog/",
+            "before_7d_mean": 38.9,
+            "after_7d_mean": 39.4,
+            "change": 0.0147
+          },
+          {
+            "series": "cluster /",
+            "before_7d_mean": 22.9,
+            "after_7d_mean": 24.0,
+            "change": 0.05
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/fish-tacos/",
+            "before_7d_mean": 12.3,
+            "after_7d_mean": 12.0,
+            "change": -0.0233
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/peanut-noodles/",
+            "before_7d_mean": 10.0,
+            "after_7d_mean": 9.6,
+            "change": -0.0429
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/veggie-curry/",
+            "before_7d_mean": 8.9,
+            "after_7d_mean": 8.9,
+            "change": 0.0
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/turkey-chili/",
+            "before_7d_mean": 8.3,
+            "after_7d_mean": 8.9,
+            "change": 0.069
+          },
+          {
+            "series": "page https://www.sample-kitchen.example/recipes/beef-stew/",
+            "before_7d_mean": 9.9,
+            "after_7d_mean": 9.4,
+            "change": -0.0435
+          }
+        ],
+        "end": "2026-04-08",
+        "rollout_overlaps_current": true,
+        "too_early_to_judge": true
+      },
+      {
+        "event": "May 2026 core update (Google)",
+        "date": "2026-05-21",
+        "in_data_range": false,
+        "series": [],
+        "end": "2026-06-02",
+        "rollout_overlaps_current": false,
+        "too_early_to_judge": false
+      },
+      {
+        "event": "June 2026 spam update (Google)",
+        "date": "2026-06-24",
+        "in_data_range": false,
+        "series": [],
+        "end": "2026-06-26",
+        "rollout_overlaps_current": false,
+        "too_early_to_judge": false
+      },
+      {
+        "event": "August 2026 spam update (Google)",
+        "date": "2026-08-18",
+        "in_data_range": false,
+        "series": [],
+        "end": "2026-08-21",
+        "rollout_overlaps_current": false,
+        "too_early_to_judge": false
+      },
+      {
+        "event": "September 2026 spam update (Google)",
+        "date": "2026-09-24",
+        "in_data_range": false,
+        "series": [],
+        "end": "2026-10-08",
+        "rollout_overlaps_current": false,
+        "too_early_to_judge": false
+      },
+      {
+        "event": "November 2026 core update (Google)",
+        "date": "2026-11-10",
+        "in_data_range": false,
+        "series": [],
+        "end": "2026-11-24",
+        "rollout_overlaps_current": false,
+        "too_early_to_judge": false
+      }
+    ],
+    "caveat": "Timing alignment only. A change that starts after an event is correlated with it, not proven to be caused by it. GSC dates are in US Pacific time.",
+    "excluded_days": []
+  }
+}
